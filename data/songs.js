@@ -5,12 +5,12 @@ const SONGS = [
   {
     id: 'song-01',
     title: '[سامع الاسامي]',
-    file: '/al-delr-novels/songs/song-1.mp3'
+    file: '/songs/song-1.mp3'
   },
   {
     id: 'song-02',
     title: '[اسم الأغنية 2]',
-    file: '/al-delr-novels/songs/song-02.mp3'
+    file: '/songs/song-02.mp3'
   },
   {
     id: 'song-03',

@@ -2,7 +2,7 @@
 
 const CONFIG = {
   appName: 'ÄḶ.ḊЁḶṚ',
-  nicknames: ['سمكه', 'سموكه'],
+  nicknames: ['روحقلبي', 'مزتي'],
   telegram: '@al_delr_1',
   copyright: 'جميع الحقوق محفوظة لـ AL.DELR © 2026',
   
@@ -15,3 +15,4 @@ const CONFIG = {
   partsPerNovel: 30,
   wordsLabel: '100 ألف كلمة'
 };
+
