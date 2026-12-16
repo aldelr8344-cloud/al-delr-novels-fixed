@@ -1,0 +1,356 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
+  <meta name="theme-color" content="#07030a">
+  <title>ÄḶ.ḊЁḶṚ</title>
+
+  <script src="js/debug.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Tajawal:wght@400;700&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/ui.css">
+  <link rel="stylesheet" href="css/splash.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/library.css">
+  <link rel="stylesheet" href="css/details.css">
+  <link rel="stylesheet" href="css/reader.css">
+  <link rel="stylesheet" href="css/player.css">
+  <link rel="stylesheet" href="css/popups.css">
+  <link rel="stylesheet" href="css/stars.css">
+  <link rel="stylesheet" href="css/games.css">
+  <link rel="stylesheet" href="css/ship.css">
+</head>
+<body>
+  <div id="boot-msg" style="position:fixed;top:50%;left:0;right:0;text-align:center;color:#d9c2cf;z-index:5;font-family:sans-serif;">جاري التحميل...</div>
+
+  <canvas id="sky"></canvas>
+
+  <main id="app">
+
+    <section class="screen" id="screen-splash">
+      <div class="splash-center">
+        <div class="splash-name" id="splash-name"></div>
+        <div class="splash-line"></div>
+      </div>
+      <div class="splash-hint">اضغط للدخول</div>
+    </section>
+
+    <section class="screen" id="screen-home" data-tab="home">
+      <div class="scroll">
+
+        <header class="home-header">
+          <div class="avatar glow" id="home-avatar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+          </div>
+          <div class="home-greeting-box">
+            <div class="home-greeting" id="home-greeting"></div>
+            <div class="home-sub">كمّل من حيث وقفت</div>
+          </div>
+          <div class="stars-chip">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>
+            <span id="home-stars">0</span>
+          </div>
+        </header>
+
+        <button class="continue-card glow" id="continue-card">
+          <div class="continue-thumb" id="continue-thumb"></div>
+          <div class="continue-info">
+            <div class="continue-label" id="continue-label"></div>
+            <div class="continue-title" id="continue-title"></div>
+            <div class="continue-part" id="continue-part"></div>
+            <div class="progress"><div class="progress-fill" id="continue-fill"></div></div>
+          </div>
+        </button>
+
+        <button class="play-strip" id="home-play">
+          <span>العب واكسب نجوم</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+
+        <div class="section-head">
+          <h2>المكتبة</h2>
+          <button class="link-btn" id="home-all">عرض الكل</button>
+        </div>
+        <div class="novel-grid" id="home-grid"></div>
+
+      </div>
+    </section>
+
+    <section class="screen" id="screen-library" data-tab="library">
+      <div class="scroll">
+
+        <h1 class="screen-title">المكتبة</h1>
+
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input type="text" id="library-search" placeholder="ابحث عن رواية" autocomplete="off">
+        </label>
+
+        <div class="chip-row" id="status-chips"></div>
+        <div class="chip-row" id="genre-chips"></div>
+
+        <div class="novel-grid" id="library-grid"></div>
+        <div class="empty-msg" id="library-empty" hidden>مفيش روايات بالشكل ده</div>
+
+      </div>
+    </section>
+
+    <section class="screen" id="screen-details" data-tab="library">
+      <div class="scroll flush">
+
+        <div class="details-hero grad-0" id="details-hero">
+          <div class="details-cover" id="details-cover"></div>
+          <button class="back-btn" id="details-back" aria-label="رجوع">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+          <span class="details-number" id="details-number"></span>
+          <div class="details-title" id="details-title"></div>
+        </div>
+
+        <div class="details-body">
+          <div class="details-tag" id="details-tag"></div>
+          <p class="details-desc" id="details-desc"></p>
+          <div class="meta-row" id="details-meta"></div>
+          <div class="progress"><div class="progress-fill" id="details-fill"></div></div>
+          <div class="details-actions" id="details-actions"></div>
+          <h2 class="parts-title">البارتات</h2>
+          <div class="parts-list" id="parts-list"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="screen" id="screen-reader">
+      <div class="reader-frame"></div>
+
+      <div class="reader-top">
+        <button class="reader-back" id="reader-back" aria-label="رجوع">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <div class="reader-heading">
+          <div class="reader-novel" id="reader-novel"></div>
+          <div class="reader-part" id="reader-part"></div>
+        </div>
+        <button class="reader-size-btn" id="reader-size" aria-label="حجم الخط">Aa</button>
+      </div>
+
+      <div class="reader-progress"><div class="progress-fill" id="reader-fill"></div></div>
+
+      <div class="reader-scroll" id="reader-scroll">
+        <div class="reader-text" id="reader-text"></div>
+        <div class="reader-nav">
+          <button class="btn-ghost" id="reader-prev">السابق</button>
+          <button class="btn-main" id="reader-next">التالي</button>
+        </div>
+      </div>
+
+      <div class="player-bar" id="player-bar">
+        <div class="player-info">
+          <div class="player-title" id="player-title"></div>
+          <div class="player-status" id="player-status"></div>
+        </div>
+
+        <div class="player-controls">
+          <button class="player-btn" id="player-prev" aria-label="الأغنية السابقة">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M18 5l-8 7 8 7z"/></svg>
+          </button>
+
+          <div class="player-main">
+            <div class="player-orbit"><span></span></div>
+            <button class="player-play" id="player-play" aria-label="تشغيل وإيقاف"></button>
+          </div>
+
+          <button class="player-btn" id="player-next" aria-label="الأغنية التالية">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5v14M6 5l8 7-8 7z"/></svg>
+          </button>
+        </div>
+
+        <div class="player-progress"><div class="player-progress-fill" id="player-fill"></div></div>
+      </div>
+    </section>
+     
+        <section class="screen" id="screen-games" data-tab="games">
+      <div class="scroll">
+
+        <div class="games-header">
+          <div>
+            <h1 class="screen-title">الألعاب</h1>
+            <div class="games-sub">العب واكسب نجوم تفتح بيها الروايات</div>
+          </div>
+          <div class="stars-chip">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>
+            <span id="games-stars">0</span>
+          </div>
+        </div>
+
+        <div class="games-list" id="games-list"></div>
+
+      </div>
+    </section> 
+
+
+ 
+    <section class="screen" id="screen-stars" data-tab="stars">
+      <div class="scroll">
+
+        <div class="stars-hero">
+          <div class="avatar avatar-lg glow" id="stars-avatar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+          </div>
+          <div class="balance-star">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>
+          </div>
+          <div class="balance-number" id="stars-balance">0</div>
+          <div class="balance-label">نجومك</div>
+        </div>
+
+        <button class="next-card" id="stars-next">
+          <div class="next-row">
+            <span id="stars-next-label"></span>
+            <b id="stars-next-amount"></b>
+          </div>
+          <div class="progress"><div class="progress-fill gold" id="stars-next-fill"></div></div>
+        </button>
+
+        <h2 class="section-title">آخر ما كسبته</h2>
+        <div class="history-list" id="stars-history"></div>
+
+        <div class="stats-row">
+          <div class="stat-tile">الروايات المفتوحة<b id="stat-novels"></b></div>
+          <div class="stat-tile">بارتات اتقرت<b id="stat-parts"></b></div>
+        </div>
+        <button class="btn-ghost backup-btn" id="stars-backup">نسخة احتياطية</button>
+        <button class="play-strip" id="stars-play">
+          <span>العب واكسب نجوم</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+
+        <button class="btn-gold test-btn" id="test-add-stars">+100 نجمة (اختبار)</button>
+
+      </div>
+    </section>
+
+    <section class="screen" id="screen-settings" data-tab="settings">
+      <div class="placeholder">الإعدادات (قريباً)</div>
+    </section>
+
+
+        <section class="screen" id="screen-star-catcher">
+      <div class="game-hud">
+        <button class="game-pause" id="sc-pause" aria-label="إيقاف مؤقت">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+        </button>
+        <div class="game-score-box">
+          <div class="game-score" id="sc-score">0</div>
+          <div class="game-score-label">النتيجة</div>
+        </div>
+        <div class="game-timer" id="sc-timer">1:00</div>
+      </div>
+
+      <div class="game-timebar"><div class="game-timebar-fill" id="sc-timebar"></div></div>
+      <div class="game-combo" id="sc-combo"></div>
+      <div class="game-area" id="sc-area"></div>
+      <div class="game-hint">اضغط على النجوم وتجنّب الكويكبات</div>
+    </section>
+
+    <section class="screen" id="screen-round-end">
+      <div class="round-card glow">
+        <div class="round-title">انتهت الجولة</div>
+        <div class="round-star">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>
+        </div>
+        <div class="round-earned" id="round-earned">+0</div>
+        <div class="round-record" id="round-record"></div>
+        <div class="round-scores">
+          <span>نتيجتك <b id="round-score">0</b></span>
+          <span>أعلى نتيجة <b id="round-best">0</b></span>
+        </div>
+        <div class="round-next" id="round-next"></div>
+        <button class="btn-main" id="round-again">العب تاني</button>
+        <button class="btn-ghost" id="round-back">رجوع للألعاب</button>
+      </div>
+    </section>
+    
+    
+        <section class="screen" id="screen-ship">
+      <div class="game-hud">
+        <button class="game-pause" id="sh-pause" aria-label="إيقاف مؤقت">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+        </button>
+        <div class="game-score-box">
+          <div class="game-score" id="sh-score">0</div>
+          <div class="ship-lives" id="sh-lives"></div>
+        </div>
+        <div class="game-timer" id="sh-timer">1:00</div>
+      </div>
+
+      <div class="game-timebar"><div class="game-timebar-fill" id="sh-timebar"></div></div>
+      <div class="game-area ship-area" id="sh-area"></div>
+      <div class="game-hint" id="sh-hint">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M3 12h18"/></svg>اسحب بإصبعك لتحريك السفينة
+      </div>
+    </section>٠
+    
+  </main>
+
+  <nav class="navbar hidden" id="navbar">
+    <div class="nav-beam"></div>
+
+    <button class="nav-btn" data-tab="home" aria-label="الرئيسية">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>
+    </button>
+
+    <button class="nav-btn" data-tab="library" aria-label="المكتبة">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM11 4h5v16h-5zM18 6l3 .8-3.5 13.2"/></svg>
+    </button>
+
+    <button class="nav-btn" data-tab="games" aria-label="الألعاب">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/></svg>
+    </button>
+
+    <button class="nav-btn" data-tab="stars" aria-label="نجومي">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>
+    </button>
+
+    <button class="nav-btn" data-tab="settings" aria-label="الإعدادات">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+    </button>
+  </nav>
+
+  <div class="popup-overlay" id="popup-overlay">
+    <div class="popup" id="popup"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/data/config.js"></script>
+  <script src="/data/novels.js"></script>
+  <script src="/data/novels-romance.js"></script>
+  <script src="/data/novels-more.js"></script>
+  <script src="/data/songs.js"></script>
+  <script src="/js/storage.js"></script>
+  <script src="/js/novel-state.js"></script>
+  <script src="/js/novel-card.js"></script>
+  <script src="/js/popups.js"></script>
+  <script src="/js/home.js"></script>
+  <script src="/js/library.js"></script>
+  <script src="/js/details.js"></script>
+  <script src="/js/reader.js"></script>
+  <script src="/js/player.js"></script>
+  <script src="/js/economy.js"></script>
+  <script src="/js/sky.js"></script>
+  <script src="/js/stars.js"></script>
+  <script src="/js/backup.js"></script>
+  <script src="/js/games-hub.js"></script>
+  <script src="/js/games/star-catcher.js"></script>
+  <script src="/js/games/ship.js"></script>
+  <script src="/js/app.js"></script>
+
+</body>
+</html>

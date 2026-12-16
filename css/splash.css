@@ -1,0 +1,62 @@
+ /* css/splash.css : شاشة البداية */
+
+#screen-splash {
+  background: radial-gradient(70% 40% at 50% 50%, rgba(90, 15, 46, 0.55) 0%, transparent 70%);
+  cursor: pointer;
+}
+
+.splash-center {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  text-align: center;
+}
+
+.splash-name {
+  direction: ltr;
+  font-family: var(--font-brand);
+  font-size: 44px;
+  font-weight: 500;
+  letter-spacing: 5px;
+  animation: splash-glow 3s ease-in-out infinite;
+}
+
+.splash-line {
+  width: 90px;
+  height: 1px;
+  margin: 14px auto 0;
+  background: linear-gradient(90deg, transparent, var(--pink), transparent);
+}
+
+.splash-hint {
+  position: absolute;
+  bottom: 90px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--pink-soft);
+  animation: splash-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes splash-glow {
+  0%,
+  100% {
+    text-shadow: 0 0 14px var(--pink), 0 0 34px var(--wine-light);
+  }
+  50% {
+    text-shadow: 0 0 24px var(--pink-soft), 0 0 60px var(--pink);
+  }
+}
+
+@keyframes splash-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}

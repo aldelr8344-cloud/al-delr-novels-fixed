@@ -1,0 +1,49 @@
+/* css/base.css : الألوان والخطوط والأساسيات */
+
+:root {
+  /* الألوان */
+  --bg-dark: #07030a;
+  --bg-mid: #0b0610;
+  --wine: #5a0f2e;
+  --wine-light: #a02a66;
+  --pink: #ff7ab8;
+  --pink-soft: #ff9ccb;
+  --white: #ffffff;
+  --text-soft: #d9c2cf;
+  --gold: #f2d27a;
+  
+  /* الخطوط */
+  --font-ui: 'Cairo', sans-serif;
+  --font-reading: 'Tajawal', sans-serif;
+  --font-brand: 'Montserrat', sans-serif;
+  
+  /* الأشكال */
+  --radius-card: 18px;
+  --radius-pill: 999px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg-dark);
+  color: var(--white);
+  font-family: var(--font-ui);
+  direction: rtl;
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}

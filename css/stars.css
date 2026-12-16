@@ -1,0 +1,142 @@
+/* css/stars.css : شاشة نجومي */
+
+.stars-hero {
+  text-align: center;
+}
+
+.avatar-lg {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto;
+}
+
+.avatar-lg svg {
+  width: 34px;
+  height: 34px;
+}
+
+.balance-star {
+  margin-top: 10px;
+  color: var(--gold);
+  filter: drop-shadow(0 0 14px rgba(242, 210, 122, 0.6));
+}
+
+.balance-star svg {
+  width: 40px;
+  height: 40px;
+  fill: currentColor;
+}
+
+.balance-number {
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--gold);
+}
+
+.balance-label {
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.next-card {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid rgba(242, 210, 122, 0.4);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.07);
+  text-align: right;
+}
+
+.next-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.next-row b {
+  color: var(--gold);
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.next-card .progress {
+  margin-top: 10px;
+}
+
+.progress-fill.gold {
+  background: var(--gold);
+}
+
+.section-title {
+  margin: 18px 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 14px;
+}
+
+.history-row .gain {
+  color: var(--gold);
+  direction: ltr;
+}
+
+.history-row .spend {
+  color: var(--pink-soft);
+  direction: ltr;
+}
+
+.history-empty {
+  padding: 14px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+.stats-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.stat-tile {
+  flex: 1;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.stat-tile b {
+  display: block;
+  margin-top: 2px;
+  font-size: 16px;
+  color: var(--white);
+}
+
+#stars-play {
+  margin-top: 14px;
+}
+
+.test-btn {
+  width: 100%;
+  margin-top: 16px;
+}

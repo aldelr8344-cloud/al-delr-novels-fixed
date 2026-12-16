@@ -1,0 +1,86 @@
+/* css/library.css : شاشة المكتبة */
+
+.screen-title {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  margin-top: 14px;
+  padding: 0 16px;
+  border-radius: 23px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-soft);
+}
+
+.search-box svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--white);
+  font-family: inherit;
+  font-size: 14px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.search-box input::placeholder {
+  color: var(--text-soft);
+}
+
+.chip-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+}
+
+.chip-row::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex-shrink: 0;
+  padding: 8px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius-pill);
+  background: none;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.chip.active {
+  border-color: var(--pink);
+  background: var(--pink);
+  color: #1a0612;
+  font-weight: 700;
+}
+
+#library-grid {
+  margin-top: 18px;
+}
+
+.empty-msg {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-soft);
+}

@@ -1,0 +1,142 @@
+/* css/player.css : شريط الأغاني في شاشة القراءة */
+
+.player-bar {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 70px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 122, 184, 0.4);
+  border-radius: 35px;
+  background: rgba(24, 8, 18, 0.88);
+}
+
+.player-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.player-title {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.player-status {
+  min-height: 14px;
+  font-size: 11px;
+  color: var(--gold);
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  direction: ltr;
+}
+
+.player-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: none;
+  color: var(--white);
+}
+
+.player-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.player-main {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+}
+
+.player-play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pink);
+}
+
+.player-play svg {
+  width: 18px;
+  height: 18px;
+  fill: #1a0612;
+}
+
+/* الدايرة اللي بتلف حوالين الزر وقت التحميل */
+.player-orbit {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border: 1px solid rgba(255, 156, 203, 0.35);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.player-orbit span {
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin: -4px auto 0;
+  border-radius: 50%;
+  background: var(--pink-soft);
+  box-shadow: 0 0 8px var(--pink);
+}
+
+.player-bar.loading .player-orbit {
+  opacity: 1;
+  animation: orbit-spin 2.4s linear infinite;
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.player-progress {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  bottom: 8px;
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.player-progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--pink);
+}

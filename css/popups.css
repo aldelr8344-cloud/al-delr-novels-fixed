@@ -1,0 +1,137 @@
+ /* css/popups.css : النوافذ الصغيرة والإشعارات */
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(5, 2, 6, 0.6);
+}
+
+.popup-overlay.show {
+  display: flex;
+}
+
+.popup {
+  width: 100%;
+  max-width: 340px;
+  padding: 20px 18px 16px;
+  border: 1px solid rgba(255, 122, 184, 0.4);
+  border-radius: 22px;
+  background: rgba(24, 8, 18, 0.96);
+  text-align: center;
+}
+
+.popup-icon {
+  color: var(--gold);
+}
+
+.popup-icon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.popup-title {
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.popup-text {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+
+/* خانة النص جوه النافذة (للنسخة الاحتياطية) */
+.popup-textarea {
+  width: 100%;
+  height: 110px;
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+  font-family: monospace;
+  font-size: 11px;
+  direction: ltr;
+  resize: none;
+  outline: none;
+}
+
+.popup-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.popup-btn {
+  flex: 1;
+  height: 44px;
+  border-radius: 22px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.popup-btn.main {
+  border: 0;
+  background: var(--pink);
+  color: #1a0612;
+}
+
+.popup-btn.gold {
+  border: 1px solid var(--gold);
+  background: none;
+  color: var(--gold);
+}
+
+.popup-btn.ghost {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: none;
+  font-weight: 400;
+}
+
+/* زر النسخة الاحتياطية في شاشة نجومي */
+.backup-btn {
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* الإشعار الصغير فوق */
+.toast {
+  position: fixed;
+  top: calc(70px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  z-index: 60;
+  max-width: 86%;
+  padding: 10px 18px;
+  border: 1px solid rgba(242, 210, 122, 0.5);
+  border-radius: var(--radius-pill);
+  background: rgba(24, 8, 18, 0.95);
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, -10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
